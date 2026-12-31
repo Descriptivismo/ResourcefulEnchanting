@@ -1,0 +1,8 @@
+{
+  "resourcefulenchanting.configuration.title": "Resourceful Enchanting Configs",
+  "resourcefulenchanting.configuration.section.resourcefulenchanting.common.toml": "Resourceful Enchanting Configs",
+  "resourcefulenchanting.configuration.section.resourcefulenchanting.common.toml.title": "Resourceful Enchanting Configs",
+  "resourcefulenchanting.configuration.removeTooExpensive": "Remove \"Too Expensive\"",
+  "resourcefulenchanting.configuration.removeIncreasingCosts": "Remove Increasing Anvil Costs",
+  "resourcefulenchanting.configuration.applyBookshelfLimit": "Apply Bookshelf Limit"
+}
