@@ -27,10 +27,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .setIngredient(4, Ingredient.of(Items.FIRE_CHARGE))
                 .setIngredient(6, Ingredient.of(Items.FIRE_CHARGE))
                 .setIngredient(1, Ingredient.of(Items.FLINT))
-                .save(recipeOutput, resourceLocation("fire_aspect"));
-    }
-
-    private ResourceLocation resourceLocation(String name) {
-        return ResourceLocation.fromNamespaceAndPath(ResourcefulEnchanting.MODID, "recipe/" + name);
+                .save(recipeOutput);
     }
 }

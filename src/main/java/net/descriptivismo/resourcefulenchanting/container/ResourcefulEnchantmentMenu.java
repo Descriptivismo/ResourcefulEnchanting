@@ -6,7 +6,12 @@ import net.descriptivismo.resourcefulenchanting.recipe.ResourcefulEnchantmentInp
 import net.descriptivismo.resourcefulenchanting.recipe.ResourcefulEnchantmentRecipe;
 import net.descriptivismo.resourcefulenchanting.registry.ModMenuTypes;
 import net.descriptivismo.resourcefulenchanting.registry.ModRecipeTypes;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -143,8 +148,8 @@ public class ResourcefulEnchantmentMenu extends AbstractContainerMenu {
         if (slot.hasItem()) {
             ItemStack slotItemStack = slot.getItem();
             itemStack = slotItemStack.copy();
-            if (index < 10) {
-                if (!this.moveItemStackTo(slotItemStack, 11, 11 + 36, false)) {
+            if (index < 11) {
+                if (!this.moveItemStackTo(slotItemStack, 11, 11 + 36, index == 10)) {
                     return ItemStack.EMPTY;
                 }
             } else if (
@@ -209,10 +214,28 @@ public class ResourcefulEnchantmentMenu extends AbstractContainerMenu {
 
     protected boolean mayPickup(Player player, boolean hasStack) {
         return hasStack;
-        // TODO this whole method
     }
 
     protected void onTake(Player player, ItemStack stack) {
-        // TODO this whole method
+
+        this.access.execute((level, pos) -> {
+            for (int i = 0; i < 10; i++) {
+                inputSlots.getItem(i).shrink(1);
+            }
+
+            int levelCost = 0;
+
+            player.onEnchantmentPerformed(stack, levelCost);
+
+            player.awardStat(Stats.ENCHANT_ITEM);
+            if (player instanceof ServerPlayer) {
+                CriteriaTriggers.ENCHANTED_ITEM.trigger((ServerPlayer)player, stack, levelCost);
+            }
+            this.inputSlots.setChanged();
+            level.playSound(
+                    null, pos, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS,
+                    1.0F, level.random.nextFloat() * 0.1F + 0.9F
+            );
+        });
     }
 }

@@ -2,11 +2,13 @@ package net.descriptivismo.resourcefulenchanting.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.descriptivismo.resourcefulenchanting.ResourcefulEnchanting;
 import net.descriptivismo.resourcefulenchanting.registry.ModRecipeSerializers;
 import net.descriptivismo.resourcefulenchanting.registry.ModRecipeTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,6 +20,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.RecipeMatcher;
 import org.jetbrains.annotations.NotNull;
@@ -54,18 +58,33 @@ public class ResourcefulEnchantmentRecipe implements Recipe<ResourcefulEnchantme
         if (resourcefulEnchantmentInput.resourceCount() != this.resourceCount())
             return false;
 
+        HolderLookup.Provider registries = level.registryAccess();
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        Holder<Enchantment> enchantmentHolder = enchantments.getOrThrow(this.enchantment);
+        if (getCurrentEnchantmentLevel(resourcefulEnchantmentInput, registries) >= enchantmentHolder.value().getMaxLevel())
+            return false;
+
         //noinspection ConstantValue
         return RecipeMatcher.findMatches(resourcefulEnchantmentInput.nonEmptyResourceItems(), this.nonEmptyResources) != null;
 
     }
 
+    protected int getCurrentEnchantmentLevel(ResourcefulEnchantmentInput resourcefulEnchantmentInput, HolderLookup.Provider registries) {
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        Holder<Enchantment> enchantmentHolder = enchantments.getOrThrow(this.enchantment);
+        ItemEnchantments currentEnchantments = resourcefulEnchantmentInput.bookStack()
+                .getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+        return currentEnchantments.getLevel(enchantmentHolder);
+    }
+
     @Override
     public ItemStack assemble(ResourcefulEnchantmentInput resourcefulEnchantmentInput, HolderLookup.Provider registries) {
-        HolderGetter<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
 
         Holder<Enchantment> enchantmentHolder = enchantments.getOrThrow(this.enchantment);
         ItemStack result = resourcefulEnchantmentInput.bookStack().copy();
-        result.enchant(enchantmentHolder, 1);
+        int currentLevel = getCurrentEnchantmentLevel(resourcefulEnchantmentInput, registries);
+        result.enchant(enchantmentHolder, currentLevel + 1);
 
         return result;
     }

@@ -1,5 +1,6 @@
 package net.descriptivismo.resourcefulenchanting.recipe;
 
+import net.descriptivismo.resourcefulenchanting.ResourcefulEnchanting;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -28,10 +29,18 @@ public class ResourcefulEnchantmentRecipeBuilder {
         return this;
     }
 
-    // TODO make overload of save with just the RecipeOutput parameter (generating the id from the enchantment id)
     public void save(RecipeOutput recipeOutput, ResourceLocation recipeId) {
         ResourcefulEnchantmentRecipe recipe = new ResourcefulEnchantmentRecipe(Arrays.asList(this.resources), this.enchantment);
         recipeOutput.accept(recipeId, recipe, null);
+    }
+
+    /**
+     * Do not use this overload if you are saving these recipes under a namespace other than "resourcefulenchanting". Instead, add a second parameter specifying the {@code ResourceLocation} under which to save the recipe.
+     */
+    public void save(RecipeOutput recipeOutput) {
+        //ResourcefulEnchanting.LOGGER.info(enchantment.location().getPath());
+        this.save(recipeOutput, ResourceLocation.fromNamespaceAndPath(ResourcefulEnchanting.MODID,
+                enchantment.location().getPath()));
     }
 
     // TODO implement advancements/unlocking
