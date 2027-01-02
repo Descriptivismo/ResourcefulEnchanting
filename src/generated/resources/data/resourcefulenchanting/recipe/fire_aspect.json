@@ -3,22 +3,28 @@
   "enchantment": "minecraft:fire_aspect",
   "resources": [
     {
-      "item": "minecraft:fire_charge"
-    },
-    {
-      "item": "minecraft:flint"
+      "tag": "c:gems/amethyst"
     },
     {
       "item": "minecraft:fire_charge"
     },
-    [],
+    {
+      "item": "minecraft:blaze_powder"
+    },
     {
       "item": "minecraft:fire_charge"
     },
-    [],
+    {
+      "tag": "c:gems/amethyst"
+    },
     {
       "item": "minecraft:fire_charge"
     },
-    []
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
   ]
 }

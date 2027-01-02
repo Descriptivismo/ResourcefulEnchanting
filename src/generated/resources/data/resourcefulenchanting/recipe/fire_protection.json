@@ -1,0 +1,30 @@
+{
+  "type": "resourcefulenchanting:resourceful_enchantment",
+  "enchantment": "minecraft:fire_protection",
+  "resources": [
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "tag": "c:nuggets/iron"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ license="${mod_license}"
 #issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
 
 [[mods]] #mandatory
+enumExtensions="${mod_id}.enumextensions.json"
 
 modId="${mod_id}" #mandatory
 

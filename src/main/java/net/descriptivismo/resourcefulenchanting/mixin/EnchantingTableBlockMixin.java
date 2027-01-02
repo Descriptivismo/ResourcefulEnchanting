@@ -1,7 +1,7 @@
 package net.descriptivismo.resourcefulenchanting.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.descriptivismo.resourcefulenchanting.container.ResourcefulEnchantmentMenu;
+import net.descriptivismo.resourcefulenchanting.screen.ResourcefulEnchantmentMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;

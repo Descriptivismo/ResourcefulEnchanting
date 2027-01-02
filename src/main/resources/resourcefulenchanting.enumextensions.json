@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/inventory/RecipeBookType",
+      "name": "RESOURCEFULENCHANTING_ENCHANTING",
+      "constructor": "()V",
+      "parameters": []
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_SEARCH",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_SEARCH_ENUM_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_MELEE",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_MELEE_ENUM_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_TOOLS",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_TOOLS_ENUM_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_RANGED",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_RANGED_ENUM_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_SPECIAL",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_SPECIAL_ENUM_PROXY"
+      }
+    },
+    {
+      "enum": "net/minecraft/client/RecipeBookCategories",
+      "name": "RESOURCEFULENCHANTING_MISC",
+      "constructor": "(Ljava/util/function/Supplier;)V",
+      "parameters": {
+        "class": "net/descriptivismo/resourcefulenchanting/ResourcefulEnchantingEnumParams",
+        "field": "ENCHANTING_MISC_ENUM_PROXY"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 package net.descriptivismo.resourcefulenchanting.registry;
 
 import net.descriptivismo.resourcefulenchanting.ResourcefulEnchanting;
-import net.descriptivismo.resourcefulenchanting.container.ResourcefulEnchantmentMenu;
+import net.descriptivismo.resourcefulenchanting.screen.ResourcefulEnchantmentMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.flag.FeatureFlags;

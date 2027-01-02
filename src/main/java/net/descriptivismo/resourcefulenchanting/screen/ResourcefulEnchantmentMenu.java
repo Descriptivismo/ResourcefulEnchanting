@@ -1,4 +1,4 @@
-package net.descriptivismo.resourcefulenchanting.container;
+package net.descriptivismo.resourcefulenchanting.screen;
 
 import com.mojang.datafixers.util.Pair;
 import net.descriptivismo.resourcefulenchanting.ResourcefulEnchanting;
@@ -16,6 +16,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ResourcefulEnchantmentMenu extends AbstractContainerMenu {
+public class ResourcefulEnchantmentMenu extends RecipeBookMenu<ResourcefulEnchantmentInput, ResourcefulEnchantmentRecipe> {
     static final ResourceLocation EMPTY_SLOT_LAPIS_LAZULI = ResourceLocation.withDefaultNamespace("item/empty_slot_lapis_lazuli");
     static final ResourceLocation EMPTY_SLOT_ENCHANTED_BOOK = ResourceLocation.fromNamespaceAndPath(ResourcefulEnchanting.MODID,
             "item/empty_slot_enchanted_book");
@@ -39,7 +40,7 @@ public class ResourcefulEnchantmentMenu extends AbstractContainerMenu {
         Slots 0-7 in {@code inputSlots} are the resource slots (starting from the top and going clockwise).
         Slot 8 is for lapis lazuli. Slot 9 is for the enchanted book.
      **/
-    private final Container inputSlots;
+    private final SimpleContainer inputSlots;
     private final ResultContainer outputSlots;
 
     public ResourcefulEnchantmentMenu(int containerId, Inventory playerInventory) {
@@ -237,5 +238,51 @@ public class ResourcefulEnchantmentMenu extends AbstractContainerMenu {
                     1.0F, level.random.nextFloat() * 0.1F + 0.9F
             );
         });
+    }
+
+    @Override
+    public void fillCraftSlotsStackedContents(StackedContents stackedContents) {
+        this.inputSlots.fillStackedContents(stackedContents);
+    }
+
+    @Override
+    public void clearCraftingContent() {
+        this.inputSlots.clearContent();
+        this.outputSlots.clearContent();
+    }
+
+    @Override
+    public boolean recipeMatches(RecipeHolder<ResourcefulEnchantmentRecipe> recipe) {
+        return recipe.value().matches(this.createRecipeInput(), this.level);
+    }
+
+    @Override
+    public int getResultSlotIndex() {
+        return 10;
+    }
+
+    @Override
+    public int getGridWidth() {
+        return 3;
+    }
+
+    @Override
+    public int getGridHeight() {
+        return 3;
+    }
+
+    @Override
+    public int getSize() {
+        return 11;
+    }
+
+    @Override
+    public @NotNull RecipeBookType getRecipeBookType() {
+        return ResourcefulEnchanting.RECIPE_BOOK_TYPE;
+    }
+
+    @Override
+    public boolean shouldMoveToInventory(int slotIndex) {
+        return slotIndex != this.getResultSlotIndex();
     }
 }

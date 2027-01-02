@@ -1,7 +1,7 @@
 package net.descriptivismo.resourcefulenchanting.registry;
 
 import net.descriptivismo.resourcefulenchanting.ResourcefulEnchanting;
-import net.descriptivismo.resourcefulenchanting.container.ResourcefulEnchantmentScreen;
+import net.descriptivismo.resourcefulenchanting.screen.ResourcefulEnchantmentScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
